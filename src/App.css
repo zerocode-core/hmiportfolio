@@ -1,38 +1,740 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* Container for the landing page */
+.content {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding: 0 10%;
+}
+
+.content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Background Glow Effect */
+.hero {
+  position: relative;
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--accent-purple) 0%, transparent 70%);
+  filter: blur(80px);
+  opacity: 0.15;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  animation: pulseGlow 8s infinite alternate;
+}
+
+/* Typography */
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem); /* Responsive font size */
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.hero p {
+  color: var(--text-dim);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  letter-spacing: 1px;
+}
+
+/* Fancy Floating Animation */
+@keyframes pulseGlow {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.15; }
+  100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.25; }
+}
+.cta-button {
+  position: relative;
+  padding: 15px 35px;
+  background: transparent;
   color: white;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  overflow: hidden;
+  transition: var(--transition);
 }
 
-.App-link {
-  color: #61dafb;
+.cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.cta-button:hover::before {
+  left: 100%;
+}
+
+.cta-button:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+  transform: translateY(-3px);
+}
+.project-section {
+  padding: 100px 10%;
+  width: 100%;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 250px;
+  gap: 20px;
+}
+
+.bento-item {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  padding: 20px;
+}
+
+/* Make some items larger for the "Bento" look */
+.bento-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.bento-item:nth-child(4) { grid-column: span 2; }
+
+.bento-item:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(255, 255, 255, 0.05);
+  transform: scale(0.98); /* Slight "press" effect */
+}
+
+.project-info {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+}
+
+.project-info h3 { font-size: 1.5rem; margin-bottom: 5px; }
+.project-info p { color: var(--accent-cyan); font-family: monospace; }
+.magnetic-wrap {
+  display: inline-block;
+  padding: 20px; /* This creates the "magnetic field" around the button */
+  cursor: pointer;
+}
+
+.magnetic-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: white;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+}
+
+/* The "Magnetic" pull effect */
+.magnetic-wrap:hover .magnetic-btn {
+  transform: scale(1.1);
+  border-color: var(--accent-cyan);
+}
+
+/* The following glow inside the button */
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--accent-cyan) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.magnetic-btn:hover::before {
+  opacity: 0.2;
+}
+
+.btn-text {
+  z-index: 1;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+/* Page Transition Animation */
+.page-enter {
+  animation: pageReveal 1s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes pageReveal {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transform: translateY(30px);
   }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 10px;
+}
+.contact-page {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.huge-email {
+  font-size: clamp(2rem, 10vw, 8rem);
+  font-weight: 900;
+  text-decoration: none;
+  color: white;
+  transition: var(--transition);
+  line-height: 1;
+}
+
+.huge-email:hover {
+  opacity: 0.7;
+  padding-left: 20px; /* Subtle movement on hover */
+}
+
+.social-links {
+  margin-top: 50px;
+  display: flex;
+  gap: 30px;
+  font-family: monospace;
+  color: var(--text-dim);
+}
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 100001; /* Above the noise overlay */
+  transform-origin: 0% 50%;
+  background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+  
+  /* The Magic: Link animation to scroll */
+  animation: scroll-watch linear;
+  animation-timeline: scroll();
+}
+
+@keyframes scroll-watch {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.bento-grid {
+  perspective: 1000px; /* Gives depth to the grid */
+}
+
+.bento-item {
+  /* ... previous styles ... */
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.bento-item:hover {
+  transform: rotateX(4deg) rotateY(-4deg) scale(1.02);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 30px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links span {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  color: var(--text-dim);
+  transition: var(--transition);
+}
+
+.nav-links span:hover, .nav-links span.active {
+  color: var(--accent-cyan);
+}
+
+.page-container {
+  width: 100%;
+  margin-top: 100px; /* Space for fixed navbar */
+}
+html {
+  cursor: none; /* Hide default cursor */
+}
+
+/* Create a div in App.js called 'custom-cursor' and use this */
+.custom-cursor {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 999999;
+  mix-blend-mode: difference; /* Makes it visible on all backgrounds */
+}
+.bento-item {
+  /* ... keep your existing styles (position, border, etc) ... */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Puts text at the bottom */
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Add an overlay so text is always readable over the image */
+.bento-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.project-info {
+  position: relative;
+  z-index: 2; /* Sits above the gradient overlay */
+}
+.bento-item:hover {
+  background-size: 110%; /* Slight zoom effect */
+  border-color: var(--accent-cyan);
+}
+.bento-item {
+  filter: grayscale(100%) brightness(0.7);
+}
+
+.bento-item:hover {
+  filter: grayscale(0%) brightness(1);
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 10%;
+  backdrop-filter: blur(10px); /* The magic line */
+  background: rgba(10, 10, 10, 0.7); 
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bento-item {
+  view-timeline-name: --item;
+  view-timeline-axis: block;
+  animation-timeline: --item;
+  animation-name: reveal-up;
+  animation-range: entry 10% cover 30%;
+  animation-fill-mode: both;
+}
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr; /* Stack vertically */
+    grid-auto-rows: 300px;
+  }
+  
+  .bento-item:nth-child(1),
+  .bento-item:nth-child(4) {
+    grid-column: span 1; /* Reset the spans for mobile */
+  }
+
+  .huge-email {
+    font-size: 3rem; /* Don't let the text overflow on small screens */
+  }
+}
+.reveal-text {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: textFadeUp 0.8s ease forwards;
+}
+
+@keyframes textFadeUp {
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+/* Stagger the descriptions */
+.project-info p {
+  animation-delay: 0.2s;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.footer {
+  width: 100%;
+  padding: 60px 10%;
+  margin-top: auto;
+}
+
+.footer-line {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 100px;
+  align-items: start;
+  padding: 100px 0;
+}
+
+.bio-text {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.4;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+.bio-text.secondary {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  max-width: 500px;
+}
+
+/* Stat Cards on the right */
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stat-card {
+  padding: 30px;
+  background: var(--glass);
+  border-left: 2px solid var(--border);
+  transition: var(--transition);
+}
+
+.stat-card span {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+}
+
+.stat-card h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.stat-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--accent-cyan);
+  transform: translateX(10px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+.timeline {
+  margin-top: 80px;
+  border-left: 1px solid var(--border);
+  padding-left: 30px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -35px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.timeline-date {
+  font-family: monospace;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  padding: 60px 0;
+  text-align: left;
+}
+
+.bio-text {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  margin-bottom: 30px;
+}
+
+.bio-text.secondary {
+  font-size: 1rem;
+  color: var(--text-dim);
+}
+
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stat-card {
+  padding: 30px;
+  background: var(--glass);
+  border-left: 1px solid var(--accent-cyan);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+/* Pulsing Status Light */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: monospace;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #00ff88; /* Green for available */
+  border-radius: 50%;
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #00ff88;
+  border-radius: 50%;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Resume Button with "Underline Fill" effect */
+.resume-btn {
+  margin-top: 30px;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 10px 0;
+  position: relative;
+  letter-spacing: 2px;
+}
+
+.resume-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-cyan);
+  transition: width 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.resume-btn:hover::after {
+  width: 100%;
+}
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  text-align: left;
+  margin-bottom: 80px;
+}
+
+.fancy-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-group input, 
+.input-group textarea {
+  width: 100%;
+  padding: 15px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: white;
+  outline: none;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.input-group label {
+  position: absolute;
+  left: 0;
+  top: 15px;
+  color: var(--text-dim);
+  pointer-events: none;
+  transition: 0.3s ease all;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+/* Floating Label Logic */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+  top: -15px;
+  font-size: 0.7rem;
+  color: var(--accent-cyan);
+}
+
+/* Validation Glow */
+.input-group input:valid {
+  border-bottom-color: var(--accent-cyan);
+}
+
+.submit-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: var(--accent-cyan);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 242, 255, 0.3);
+}
+
+@media (max-width: 900px) {
+  .contact-container { grid-template-columns: 1fr; gap: 40px; }
+}
+.social-links span {
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+}
+
+.social-links span:hover {
+  color: white;
+  padding-left: 10px;
+}
+
+.social-links span::before {
+  content: '→';
+  position: absolute;
+  left: -20px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.social-links span:hover::before {
+  opacity: 1;
+  left: -15px;
 }
